@@ -1,0 +1,8 @@
+{
+  "name": "Remix 一家人",
+  "description": "台式復古恐怖遊戲《一家人》的安靜壓抑開場流程與主畫面。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

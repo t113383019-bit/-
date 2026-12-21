@@ -1,0 +1,649 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   《一家人》全域視覺樣式設定
+   風格：台式復古恐怖、壓抑、安靜、緩慢柔和轉場
+   ========================================================================== */
+
+:root {
+  /* 主強調色：深血暗紅 R124 G24 B35 */
+  --color-blood-red: rgb(124, 24, 35);
+  /* 預設文字色：白色帶一點灰 */
+  --color-ash-white: #d8d4ce;
+  /* 斑駁近黑牆面基底色 */
+  --color-wall-base: #121110;
+  /* 純黑轉場底色 */
+  --color-pure-black: #030303;
+  /* 思源宋體（預設內文與按鈕） */
+  --font-serif-tc: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  /* 辰宇落雁體（開場最後一句與主標題） */
+  --font-chenyuluoyan: "ChenYuLuoYan", "Noto Serif TC", "Songti TC", serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--color-pure-black);
+    color: var(--color-ash-white);
+    font-family: var(--font-serif-tc);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* 斑駁近黑老牆／黑板底色層：炭灰基底＋不均勻磨損污漬＋邊緣加深 */
+.mottled-wall-surface {
+  background-color: #100f0e;
+  background-image:
+    /* 角落暗角（越往邊緣越暗） */
+    radial-gradient(ellipse 78% 72% at 50% 48%, rgba(28, 26, 24, 0.35) 0%, rgba(10, 9, 9, 0.78) 68%, rgba(2, 2, 2, 0.96) 100%),
+    /* 大面積斑駁水漬與風化不均痕跡 */
+    radial-gradient(circle at 18% 24%, rgba(62, 57, 52, 0.24) 0%, transparent 38%),
+    radial-gradient(circle at 76% 18%, rgba(48, 45, 42, 0.22) 0%, transparent 34%),
+    radial-gradient(circle at 82% 76%, rgba(56, 51, 46, 0.20) 0%, transparent 42%),
+    radial-gradient(circle at 26% 80%, rgba(44, 41, 38, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 52% 46%, rgba(36, 33, 30, 0.18) 0%, transparent 52%),
+    /* 細微斑駁暗點 */
+    radial-gradient(circle at 38% 14%, rgba(0, 0, 0, 0.45) 0%, transparent 22%),
+    radial-gradient(circle at 66% 62%, rgba(0, 0, 0, 0.42) 0%, transparent 26%);
+}
+
+/* 邊緣壓暗暗角（用於時間線圖片與主畫面融合） */
+.cinematic-vignette {
+  background: radial-gradient(
+    ellipse 76% 74% at 50% 50%,
+    rgba(0, 0, 0, 0) 42%,
+    rgba(4, 3, 3, 0.38) 78%,
+    rgba(0, 0, 0, 0.86) 100%
+  );
+}
+
+/* 細微老舊電視／膠捲暗紋，非常淡，增添台式復古粗糙感 */
+.subtle-aging-overlay {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  opacity: 0.4;
+}
+
+/* 開場白每一行文字的淡入＋輕微上浮效果 */
+.intro-line-hidden {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.intro-line-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 辰宇落雁體手寫字型類別（保留原始細瘦筆韻，避免系統過度粗體失真） */
+.font-chenyuluoyan {
+  font-family: var(--font-chenyuluoyan);
+  font-weight: 100;
+  font-style: normal;
+  font-synthesis: none;
+}
+
+/* 開場白前三行：白色帶灰＋柔和暗影 */
+.intro-ash-text {
+  color: var(--color-ash-white);
+  text-shadow:
+    0 1px 12px rgba(0, 0, 0, 0.9),
+    0 0 22px rgba(0, 0, 0, 0.65);
+}
+
+/* 第三階段阿嬤台詞：白色蠟筆字效果（粗糙邊緣＋粉塵柔暈） */
+.crayon-white-text {
+  color: #ece8e0;
+  -webkit-text-stroke: 0.014em rgba(236, 232, 224, 0.85);
+  text-shadow:
+    0 0 2px rgba(255, 252, 245, 0.65),
+    1px 1px 0 rgba(210, 204, 195, 0.35),
+    -1px 0 3px rgba(255, 255, 255, 0.22),
+    0 0 18px rgba(230, 224, 214, 0.18);
+}
+
+/* 第七夜結局最後一句阿嬤台詞：紅色蠟筆字效果（深血紅粗糙粉塵筆觸＋暗紅暈光） */
+.crayon-red-text {
+  color: #b81d2a;
+  -webkit-text-stroke: 0.016em rgba(158, 22, 34, 0.88);
+  text-shadow:
+    0 0 2px rgba(188, 28, 42, 0.65),
+    1px 1px 0 rgba(92, 12, 20, 0.55),
+    -1px 0 3px rgba(168, 24, 36, 0.28),
+    0 0 22px rgba(124, 20, 30, 0.36);
+}
+
+/* 深紅色文字的極微暗紅墨跡陰影（微加筆觸厚度，讓辰宇落雁體在暗底清晰銳利） */
+.horror-red-text {
+  color: var(--color-blood-red);
+  -webkit-text-stroke: 0.012em var(--color-blood-red);
+  text-shadow:
+    0 1px 14px rgba(0, 0, 0, 0.92),
+    0 0 26px rgba(92, 14, 22, 0.42);
+}
+
+/* 主畫面標題深紅色陰影（微加筆觸厚度，確保放大的辰宇落雁體在老廚房背景上厚實壓抑） */
+.title-red-text {
+  color: var(--color-blood-red);
+  -webkit-text-stroke: 0.015em var(--color-blood-red);
+  text-shadow:
+    0 3px 22px rgba(0, 0, 0, 0.96),
+    0 0 42px rgba(0, 0, 0, 0.88),
+    0 0 24px rgba(124, 24, 35, 0.34);
+}
+
+/* 「開始遊戲」按鈕：無底色、白色細框，hover 緩慢漸變為暗紅色 */
+.start-game-btn {
+  background-color: transparent;
+  color: var(--color-ash-white);
+  border: 1px solid rgba(216, 212, 206, 0.72);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+  transition:
+    color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.start-game-btn:hover,
+.start-game-btn:focus-visible {
+  color: var(--color-blood-red);
+  border-color: var(--color-blood-red);
+  box-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.65),
+    inset 0 0 16px rgba(124, 24, 35, 0.14),
+    0 0 22px rgba(124, 24, 35, 0.18);
+  outline: none;
+}
+
+.start-game-btn:active {
+  transform: scale(0.985);
+}
+
+/* 抽油煙機人造黃燈非常緩慢的明暗呼吸＋偶發微弱不穩定閃爍 */
+@keyframes hood-lamp-flicker {
+  0% {
+    opacity: 0.78;
+  }
+  18% {
+    opacity: 0.88;
+  }
+  31% {
+    opacity: 0.68;
+  }
+  33% {
+    opacity: 0.84;
+  }
+  49% {
+    opacity: 0.94;
+  }
+  63% {
+    opacity: 0.72;
+  }
+  65% {
+    opacity: 0.62;
+  }
+  67% {
+    opacity: 0.80;
+  }
+  84% {
+    opacity: 0.90;
+  }
+  100% {
+    opacity: 0.78;
+  }
+}
+
+/* 整張廚房背景極輕微的環境亮度起伏（壓抑、安靜、不刺眼） */
+@keyframes ambient-dark-breath {
+  0% {
+    opacity: 0.14;
+  }
+  26% {
+    opacity: 0.08;
+  }
+  44% {
+    opacity: 0.22;
+  }
+  47% {
+    opacity: 0.13;
+  }
+  68% {
+    opacity: 0.28;
+  }
+  70% {
+    opacity: 0.19;
+  }
+  86% {
+    opacity: 0.10;
+  }
+  100% {
+    opacity: 0.14;
+  }
+}
+
+.animate-hood-lamp {
+  animation: hood-lamp-flicker 11s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.animate-ambient-dark {
+  animation: ambient-dark-breath 13s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* 若使用者開啟系統「減少動態效果」，則關閉閃爍與浮動位移 */
+@media (prefers-reduced-motion: reduce) {
+  .animate-hood-lamp,
+  .animate-ambient-dark {
+    animation: none;
+  }
+
+  .intro-line-hidden {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   監視器九宮格介面與老舊 CRT 電視外框樣式
+   ========================================================================== */
+
+/* 監視器 UI 文字共用：1px 四方向黑色描邊＋字距加寬 0.05em */
+.monitor-ui-text {
+  letter-spacing: 0.05em;
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0    0   6px rgba(0, 0, 0, 0.72);
+}
+
+/* 通用白色文字按鈕：滑鼠移上去時漸變成深紅色（含 1px 描邊感） */
+.ui-text-btn {
+  color: rgba(232, 228, 222, 0.85);
+  transition:
+    color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-text-btn:hover,
+.ui-text-btn:focus-visible {
+  color: rgb(156, 30, 42);
+  border-color: rgb(156, 30, 42);
+  outline: none;
+}
+
+/* 老舊電視／監視主機外框（在畫面非 16:9 的剩餘空間圈住 3×3 九宮格） */
+.retro-tv-shell {
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 0%, rgba(56, 54, 52, 0.32) 0%, rgba(16, 15, 15, 0.96) 72%),
+    linear-gradient(145deg, #211f1e 0%, #141312 45%, #0c0b0b 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.9),
+    0 24px 80px rgba(0, 0, 0, 0.96);
+}
+
+.retro-tv-bezel {
+  background: linear-gradient(180deg, #1b1a19 0%, #111010 100%);
+  border: 2px solid #2b2927;
+  box-shadow:
+    inset 0 4px 16px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+/* 監視器淡淡的水平掃描線 */
+.cctv-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.24) 0px,
+    rgba(0, 0, 0, 0.24) 1px,
+    rgba(255, 255, 255, 0.018) 1px,
+    rgba(255, 255, 255, 0.018) 3px
+  );
+  opacity: 0.62;
+}
+
+/* 細微監視器雜訊顆粒（使用內嵌 SVG data URI，輕量高速抖動） */
+@keyframes cctv-grain-shift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-3%, 2%, 0);
+  }
+  40% {
+    transform: translate3d(2%, -3%, 0);
+  }
+  60% {
+    transform: translate3d(-2%, -1%, 0);
+  }
+  80% {
+    transform: translate3d(3%, 3%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cctv-grain {
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.14;
+  mix-blend-mode: screen;
+  animation: cctv-grain-shift 0.36s steps(4) infinite;
+  will-change: transform;
+}
+
+/* 每格錯開的輕微亮度閃爍 */
+@keyframes cctv-brightness-flicker {
+  0% {
+    opacity: 0.04;
+  }
+  18% {
+    opacity: 0.02;
+  }
+  33% {
+    opacity: 0.10;
+  }
+  35% {
+    opacity: 0.03;
+  }
+  58% {
+    opacity: 0.06;
+  }
+  72% {
+    opacity: 0.14;
+  }
+  74% {
+    opacity: 0.04;
+  }
+  91% {
+    opacity: 0.08;
+  }
+  100% {
+    opacity: 0.04;
+  }
+}
+
+.cctv-flicker-layer {
+  background-color: #000;
+  animation-name: cctv-brightness-flicker;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity;
+}
+
+/* 第 9 格「訊號遺失」緩慢閃爍 */
+@keyframes no-signal-blink {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.animate-no-signal {
+  animation: no-signal-blink 2.4s ease-in-out infinite;
+}
+
+/* REC 紅點與文字每秒閃爍一次 */
+@keyframes rec-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.22;
+  }
+}
+
+.animate-rec-blink {
+  animation: rec-blink 1s steps(1, end) infinite;
+}
+
+/* 左上角日期時間：平時輕微閃爍 */
+@keyframes timestamp-flicker {
+  0%, 100% {
+    opacity: 0.86;
+  }
+  42% {
+    opacity: 0.78;
+  }
+  44% {
+    opacity: 0.62;
+  }
+  46% {
+    opacity: 0.88;
+  }
+  78% {
+    opacity: 0.80;
+  }
+}
+
+.animate-timestamp-flicker {
+  animation: timestamp-flicker 5.8s ease-in-out infinite;
+}
+
+/* 最後 30 秒（02:59:30 之後）：暗紅色並明顯急促閃爍 */
+@keyframes timestamp-danger-blink {
+  0%, 100% {
+    opacity: 0.98;
+  }
+  25% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.92;
+  }
+  75% {
+    opacity: 0.28;
+  }
+}
+
+.animate-timestamp-danger {
+  color: rgb(168, 28, 42);
+  animation: timestamp-danger-blink 0.85s ease-in-out infinite;
+}
+
+/* 滑鼠移到監視器格子上時的暗紅邊框漸變 */
+.monitor-cell-frame {
+  border: 1px solid rgba(56, 56, 56, 0.55);
+  transition: border-color 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+}
+
+.monitor-cell-frame:hover,
+.monitor-cell-frame:focus-visible {
+  border-color: rgb(146, 26, 38);
+  box-shadow: inset 0 0 0 1px rgb(124, 24, 35), 0 0 12px rgba(124, 24, 35, 0.28);
+  outline: none;
+}
+
+/* 第七夜結局：CAM 09 恢復密室畫面後，邊框緩慢亮起暗紅又暗下去（像在呼吸） */
+@keyframes cam9-red-breathing {
+  0%, 100% {
+    border-color: rgba(88, 16, 24, 0.35);
+    box-shadow: inset 0 0 8px rgba(96, 16, 24, 0.22);
+  }
+  50% {
+    border-color: rgba(178, 28, 42, 0.96);
+    box-shadow:
+      inset 0 0 0 1px rgba(158, 24, 36, 0.85),
+      inset 0 0 22px rgba(158, 24, 36, 0.52);
+  }
+}
+
+.monitor-cell-breathing-red {
+  border: 2px solid rgba(124, 24, 35, 0.72);
+  animation: cam9-red-breathing 3.2s ease-in-out infinite;
+}
+
+/* CAM 09 訊號恢復瞬間，其他 8 格全部輕微閃爍一次 */
+@keyframes single-subtle-blink {
+  0% {
+    filter: brightness(1);
+  }
+  30% {
+    filter: brightness(0.45);
+  }
+  60% {
+    filter: brightness(1.18);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.animate-single-blink {
+  animation: single-subtle-blink 240ms ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cctv-grain,
+  .cctv-flicker-layer,
+  .animate-no-signal,
+  .animate-rec-blink,
+  .animate-timestamp-flicker,
+  .animate-timestamp-danger,
+  .monitor-cell-breathing-red,
+  .animate-single-blink {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   主畫面日記本：隱藏捲軸與泛黃紙張質感樣式
+   ========================================================================== */
+
+.diary-scroll-area {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE / 舊版 Edge */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.diary-scroll-area::-webkit-scrollbar {
+  display: none; /* Chrome / Safari */
+}
+
+/* 泛黃舊筆記本紙張纖維紋理與邊緣輕微髒污陰影 */
+.diary-paper-surface {
+  background-image:
+    radial-gradient(ellipse 92% 92% at 50% 50%, rgba(255, 250, 232, 0.24) 0%, rgba(162, 134, 88, 0.14) 76%, rgba(92, 68, 38, 0.34) 100%),
+    radial-gradient(circle at 12% 8%, rgba(118, 88, 52, 0.16) 0%, transparent 28%),
+    radial-gradient(circle at 88% 92%, rgba(108, 78, 44, 0.18) 0%, transparent 32%),
+    radial-gradient(circle at 82% 16%, rgba(132, 102, 62, 0.11) 0%, transparent 22%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.065'/%3E%3C/svg%3E");
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.78),
+    0 4px 18px rgba(0, 0, 0, 0.55),
+    inset 0 0 42px rgba(112, 84, 48, 0.26),
+    inset 1px 0 0 rgba(255, 252, 240, 0.45),
+    inset -1px 0 0 rgba(120, 92, 56, 0.3);
+}
+
+/* ==========================================================================
+   遊戲規則「監視系統使用說明」面板樣式
+   ========================================================================== */
+
+/* 細的半透明捲軸樣式（電腦滑鼠滾輪／手機觸控慣性滑動） */
+.rules-scroll-area {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: rgba(180, 180, 180, 0.28) rgba(255, 255, 255, 0.04);
+}
+
+.rules-scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.rules-scroll-area::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rules-scroll-area::-webkit-scrollbar-thumb {
+  background-color: rgba(190, 190, 190, 0.28);
+  border-radius: 999px;
+}
+
+.rules-scroll-area::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(220, 220, 220, 0.45);
+}
+
+/* 規則面板與九宮格預覽專用的更淡掃描線（不干擾閱讀與觀看房間細節） */
+.rules-scanlines-soft {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    rgba(255, 255, 255, 0.012) 1px,
+    rgba(255, 255, 255, 0.012) 3px
+  );
+  opacity: 0.38;
+}
+
+/* 規則面板專用的極淡雜訊層 */
+.rules-grain-soft {
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='rn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23rn)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.065;
+  mix-blend-mode: screen;
+  animation: cctv-grain-shift 0.45s steps(4) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rules-grain-soft {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   通關頁面「完整故事」滿版閱讀畫面：細的半透明白色捲軸
+   ========================================================================== */
+
+.story-scroll-area {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: rgba(255, 255, 255, 0.28) rgba(255, 255, 255, 0.04);
+}
+
+.story-scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.story-scroll-area::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.story-scroll-area::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+}
+
+.story-scroll-area::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.48);
+}
